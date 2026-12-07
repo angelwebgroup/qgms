@@ -14,7 +14,7 @@
                     <div class="footer-about-col">
                         <h4 style="color: #fff; font-size: 18px; font-weight: 700; margin-bottom: 20px; text-transform: uppercase;">About QGMS</h4>
                         <p style="font-size: 13.5px; line-height: 1.7; color: #94a3b8;">
-                            QGMS is operated by QGM Inc. as the enterprise system provider powering non-profit aid logistics and the Inspiring Kindness campaign run by dedicated non-profit organizations.
+                        Inspiring Kindness is operated by QGM Inc. as the enterprise system provider powering non-profit aid logistics and the Inspiring Kindness campaign run by dedicated non-profit organizations.
                         </p>
                         <div class="social text-left mt-3">
                             <a href="<?= LINK_FACEBOOK ?>" target="_blank" rel="noopener" class="text-white mr-3"><i class="fa fa-facebook"></i></a>
