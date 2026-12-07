@@ -56,7 +56,6 @@ Options -Indexes -MultiViews
 # 7. URL Rewriting (Clean URLs)
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteBase /qgsm/
 
     # Allow direct access to existing files and directories
     RewriteCond %{REQUEST_FILENAME} -f [OR]

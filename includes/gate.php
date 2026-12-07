@@ -44,10 +44,17 @@ class VideoGate {
     }
 
     /**
-     * Enforces the gate. Disabled so the website loads directly without redirecting to intro.php.
+     * Enforces the gate. If not unlocked, redirects to intro.php
      */
     public static function requireUnlocked(): void {
-        return;
+        if (!self::isUnlocked()) {
+            $target = BASE_URL . 'intro.php';
+            if (isset($_SERVER['REQUEST_URI']) && strpos($_SERVER['REQUEST_URI'], 'intro.php') === false) {
+                $_SESSION['redirect_after_intro'] = $_SERVER['REQUEST_URI'];
+            }
+            header("Location: " . $target . "?gate=required");
+            exit;
+        }
     }
 
     /**
@@ -67,7 +74,7 @@ class VideoGate {
             $signedToken,
             [
                 'expires' => time() + (86400 * 30),
-                'path' => '/qgms/',
+                'path' => BASE_URL,
                 'httponly' => true,
                 'samesite' => 'Lax'
             ]

@@ -10,6 +10,16 @@ if (!defined('QGMS_INIT')) {
     define('QGMS_INIT', true);
 }
 
+// Auto-detect base URL path ('/' when hosted at domain root, '/qgms/' in a subdirectory)
+$projectRoot = str_replace('\\', '/', realpath(__DIR__ . '/..') ?: '');
+$docRoot = str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: '');
+$detectedBaseUrl = '/';
+if ($projectRoot !== '' && $docRoot !== '' && strpos($projectRoot, $docRoot) === 0) {
+    $relPath = trim(substr($projectRoot, strlen($docRoot)), '/');
+    $detectedBaseUrl = $relPath === '' ? '/' : '/' . $relPath . '/';
+}
+define('BASE_URL', $detectedBaseUrl);
+
 // Ensure sessions are started with strict security
 if (session_status() === PHP_SESSION_NONE) {
     ini_set('session.cookie_httponly', 1);
@@ -19,7 +29,7 @@ if (session_status() === PHP_SESSION_NONE) {
     ini_set('session.gc_maxlifetime', 2592000);
     session_set_cookie_params([
         'lifetime' => 2592000,
-        'path' => '/qgms/',
+        'path' => BASE_URL,
         'httponly' => true,
         'samesite' => 'Lax'
     ]);
@@ -49,7 +59,6 @@ define('SITE_EMAIL', 'henrik@qg-ms.com');
 define('REGISTRATION_NOTIFY_EMAIL', 'henrik@qg-ms.com');
 define('SITE_PHONE', '+1 6692385620');
 define('SITE_ADDRESS', '2241 Churchill Dr. Milpitas, CA 95035');
-define('BASE_URL', '/qgms/');
 
 // Security & Crypto Secrets
 define('APP_SECRET_KEY', 'qgms_super_secret_hmac_key_2026_inspiring_kindness_safe_hash');
