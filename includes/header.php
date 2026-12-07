@@ -63,9 +63,9 @@ $currentPage = $currentPage ?? basename($_SERVER['PHP_SELF'], '.php');
         <div class="container">
             <nav class="navbar navbar-expand-lg navbar-light p-0">
                 <a class="navbar-brand qgms-brand" href="index.php">
-                    <img src="images/about/logo.png" alt="QGMS Logo">
+                    <img src="images/about/logo.png" alt="Inspiring Kindness Logo">
                     <div class="qgms-brand-text">
-                        <span class="qgms-brand-title">QGMS</span>
+                        <span class="qgms-brand-title">Inspiring Kindness</span>
                         <span class="qgms-brand-sub">Run by QGM Inc.</span>
                     </div>
                 </a>
