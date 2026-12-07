@@ -44,17 +44,10 @@ class VideoGate {
     }
 
     /**
-     * Enforces the gate. If not unlocked, redirects to intro.php
+     * Enforces the gate. Disabled so the website loads directly without redirecting to intro.php.
      */
     public static function requireUnlocked(): void {
-        if (!self::isUnlocked()) {
-            $target = BASE_URL . 'intro.php';
-            if (isset($_SERVER['REQUEST_URI']) && strpos($_SERVER['REQUEST_URI'], 'intro.php') === false) {
-                $_SESSION['redirect_after_intro'] = $_SERVER['REQUEST_URI'];
-            }
-            header("Location: " . $target . "?gate=required");
-            exit;
-        }
+        return;
     }
 
     /**
